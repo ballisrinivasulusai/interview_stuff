@@ -1,0 +1,59 @@
+# ---------- STEP 1: Get the repo and the "future" branch ----------
+
+# Download (clone) your repo from GitHub to your PC
+git clone https://github.com/ballisrinivasulusai/interview_stuff.git
+
+# Go inside the downloaded project folder
+cd interview_stuff
+
+# Fetch the latest info about all remote branches (main, dev, future, fve1)
+# This only downloads the info; it does NOT change your files
+git fetch origin
+
+# Switch to the "future" branch
+# Git creates a local copy that tracks origin/future
+git checkout future
+
+# Pull the latest changes of "future" to be sure you're up to date
+git pull origin future
+
+
+# ---------- STEP 2: Create your new branch ----------
+
+# Create a new branch "feature1.0" from "future" and switch to it
+# (-b means "create and switch")
+git checkout -b feature1.0
+
+# Check which branch you are on (the current one has a * mark)
+git branch
+
+
+# ---------- STEP 3: Change files and commit ----------
+
+# (Edit, add, or delete your files now in VS Code, Notepad, etc.)
+
+# See which files were changed, added, or deleted
+git status
+
+# Stage all your changes (get them ready to commit)
+# To stage only one file instead: git add filename.txt
+git add .
+
+# Save the staged changes as a commit with a message
+git commit -m "Describe your changes here"
+
+
+# ---------- STEP 4: Push the new branch to GitHub ----------
+
+# Upload "feature1.0" to GitHub
+# -u links your local branch to the remote one, so next time "git push" is enough
+git push -u origin feature1.0
+
+
+# ---------- STEP 5: Verify ----------
+
+# Show all local and remote branches; origin/feature1.0 should appear
+git branch -a
+
+# Show your recent commits
+git log --oneline -5
